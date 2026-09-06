@@ -29,7 +29,7 @@
                         </div>  
                         <div class="row"> 
                             <div class="card" style="width: 18rem;">
-                                <img src="{% static 'machete/assets/img/lodging/premium_cabin.jpeg' %}" class="card-img-top" alt="...">
+                                <img decoding="async" loading="lazy" width="768" height="1024" src="{% static 'machete/assets/img/optimized/lodging/premium_cabin.webp' %}" class="card-img-top" alt="...">
                                 <div class="card-body">
                                 <p class="card-text">The Premium Cabin is its own free standing building just a couple steps from 
                                     the beach. It has its own private bathroom and chill space. </p>
@@ -37,7 +37,7 @@
                             </div>
                             
                             <div class="card" style="width: 18rem;">
-                                <img src="{% static 'machete/assets/img/lodging/premium_cabin_interior.jpeg' %}" class="card-img-top" alt="...">
+                                <img decoding="async" loading="lazy" width="1280" height="958" src="{% static 'machete/assets/img/optimized/lodging/premium_cabin_interior.webp' %}" class="card-img-top" alt="...">
                                 <div class="card-body">
                                 <p class="card-text">Inside you have a queen size bed where 2 can fit comfortably. You get full 
                                     housekeeping service so you just need to worry about enjoying your time at Machete. </p>
@@ -59,7 +59,7 @@
                         
                         <div class="row"> 
                             <div class="card" style="width: 18rem;">
-                                <img src="{% static 'machete/assets/img/lodging/cabin.jpeg' %}" class="card-img-top" alt="...">
+                                <img decoding="async" loading="lazy" width="682" height="1024" src="{% static 'machete/assets/img/optimized/lodging/cabin.webp' %}" class="card-img-top" alt="...">
                                 <div class="card-body">
                                 <p class="card-text">The Private Cabins are solid built tent types of structures with one queen size 
                                     bed inside. The bathroom is shared betweeen the 4 cabins. Being just a couple steps from the beach. You will 
@@ -69,7 +69,7 @@
                             </div>
                             
                             <div class="card" style="width: 18rem;">
-                                <img src="{% static 'machete/assets/img/lodging/cabin_interior.jpeg' %}" class="card-img-top" alt="...">
+                                <img decoding="async" loading="lazy" width="1600" height="899" src="{% static 'machete/assets/img/optimized/lodging/cabin_interior.webp' %}" class="card-img-top" alt="...">
                                 <div class="card-body">
                                 <p class="card-text">Inside you have a queen size bed where 2 can fit comfortably. You get full 
                                     housekeeping service so you just need to worry about enjoying your time at Machete. </p>
@@ -92,7 +92,7 @@
                         
                         <div class="row"> 
                             <div class="card" style="width: 18rem;">
-                                <img src="{% static 'machete/assets/img/lodging/tent.jpg' %}" class="card-img-top" alt="...">
+                                <img decoding="async" loading="lazy" width="1500" height="1000" src="{% static 'machete/assets/img/optimized/lodging/tent.webp' %}" class="card-img-top" alt="...">
                                 <div class="card-body">
                                 <p class="card-text">Bring your own tent and set it up directly next to the beach so that you can sleep in the front row and wake up with the best view.
                                 </p>
@@ -100,7 +100,7 @@
                             </div>
                             
                             <div class="card" style="width: 18rem;">
-                                <img src="{% static 'machete/assets/img/lodging/camper.jpg' %}" class="card-img-top" alt="...">
+                                <img decoding="async" loading="lazy" width="789" height="658" src="{% static 'machete/assets/img/optimized/lodging/camper.webp' %}" class="card-img-top" alt="...">
                                 <div class="card-body">
                                 <p class="card-text">Camper vans are welcome on our huge parking lot which is away from 
                                     the main road. Enjoy a peaceful night and profit of shared bathrooms, water supply and much more.
@@ -219,4 +219,14 @@
 
 
 
+{% endblock %}
+{% block page_css %}
+<link href="{% static 'machete/assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+{% endblock %}
+{% block page_js %}
+<script defer src="{% static 'machete/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+{% endblock %}
+
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high" href="{% static 'machete/assets/img/optimized/lodging-bg.webp' %}">
 {% endblock %}

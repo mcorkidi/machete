@@ -28,7 +28,7 @@
                         your session!</p>
                 </div>
                 <div class="col-lg-6">
-                    <img src="{% static 'machete/assets/img/kites-conditions.jpg' %}" style="width:600px"  alt="kites">
+                    <img decoding="async" loading="lazy" width="1806" height="1204" src="{% static 'machete/assets/img/optimized/kites-conditions.webp' %}" style="width:600px"  alt="kites">
                 </div>
             </div>
         </div>
@@ -57,7 +57,7 @@
           })(window, document);
           </script>
         <br>
-        <iframe src="https://tempestwx.com/station/121394/graph/301929/wind/2"  width="100%" height="700" style="border:1px solid black;"></iframe>
+        <iframe loading="lazy" src="https://tempestwx.com/station/121394/graph/301929/wind/2"  width="100%" height="700" style="border:1px solid black;"></iframe>
 
       </div>
       
@@ -66,4 +66,7 @@
     </div>
   </section><!-- End Counts Section -->
 
+{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high" href="{% static 'machete/assets/img/optimized/spot.webp' %}">
 {% endblock %}

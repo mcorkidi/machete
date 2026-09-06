@@ -34,7 +34,7 @@
   }
 
   /**
-   * Easy on scroll event listener 
+   * Easy on scroll event listener
    */
   const onscroll = (el, listener) => {
     el.addEventListener('scroll', listener)
@@ -129,7 +129,7 @@
    * Scrool with ofset on links with a class name .scrollto
    */
   on('click', '.scrollto', function(e) {
-    if (select(this.hash)) {
+    if (this.pathname === window.location.pathname && this.hash && select(this.hash)) {
       e.preventDefault()
 
       let navbar = select('#navbar')
@@ -154,78 +154,22 @@
     }
   });
 
-  /**
-   * Preloader
-   */
-  let preloader = select('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove()
-    });
+  // Only pages with video links load GLightbox.
+  if (document.querySelector('.glightbox') && typeof GLightbox === 'function') {
+    GLightbox({selector: '.glightbox'});
   }
 
-  /**
-   * Initiate glightbox 
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
-
-  /**
-   * Porfolio isotope and filter
-   */
-  window.addEventListener('load', () => {
-    let portfolioContainer = select('.portfolio-container');
-    if (portfolioContainer) {
-      let portfolioIsotope = new Isotope(portfolioContainer, {
-        itemSelector: '.portfolio-item'
-      });
-
-      let portfolioFilters = select('#portfolio-flters li', true);
-
-      on('click', '#portfolio-flters li', function(e) {
-        e.preventDefault();
-        portfolioFilters.forEach(function(el) {
-          el.classList.remove('filter-active');
-        });
-        this.classList.add('filter-active');
-
-        portfolioIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-
-      }, true);
-    }
-
-  });
-
-  /**
-   * Initiate portfolio lightbox 
-   */
-  const portfolioLightbox = GLightbox({
-    selector: '.portfolio-lightbox'
-  });
-
-  /**
-   * Portfolio details slider
-   */
-  new Swiper('.portfolio-details-slider', {
-    speed: 400,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
-
-  /**
-   * Initiate Pure Counter 
-   */
-  new PureCounter();
-
 })()
+
+// Open the destination during the click gesture; tracking must not delay navigation.
+function trackAndOpen(event, link, name) {
+  event.preventDefault();
+  window.open(link.href, '_blank', 'noopener,noreferrer');
+  const cookie = document.cookie.split('; ').find(value => value.startsWith('csrftoken='));
+  fetch(`/track-click/${encodeURIComponent(name)}/`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    keepalive: true,
+    headers: {'X-CSRFToken': cookie ? decodeURIComponent(cookie.slice(10)) : ''}
+  }).catch(() => {});
+}

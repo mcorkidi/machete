@@ -26,13 +26,15 @@
   
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="{% static 'machete/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
   <link href="{% static 'machete/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
   <link href="{% static 'machete/assets/vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
-  <link href="{% static 'machete/assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  {% block page_css %}{% endblock %}
   <link href="{% static 'machete/assets/vendor/remixicon/remixicon.css' %}" rel="stylesheet">
 
 
@@ -42,6 +44,7 @@
 
   <link rel="apple-touch-icon" href="{% static 'machete/assets/img/apple-touch-icon.png' %}">
 
+  {% block preload %}{% endblock %}
 </head>
 
 <body>
@@ -54,7 +57,7 @@
           <div class="col-xl-9 d-flex align-items-center justify-content-lg-between">
             <!-- <h1 class="logo me-auto me-lg-0"><a href="index.html">KnightOne</a></h1> -->
             <!-- Uncomment below if you prefer to use an image logo -->
-            <a href="{% url 'index' %}" class="logo me-auto me-lg-0"><img src="{% static 'machete/assets/img/logo.png' %}" alt="" class="img-fluid"></a>
+            <a href="{% url 'index' %}" class="logo me-auto me-lg-0"><img decoding="async" width="706" height="340" src="{% static 'machete/assets/img/logo.png' %}" alt="" class="img-fluid"></a>
   
             <nav id="navbar" class="navbar order-last order-lg-0">
               <ul>
@@ -175,49 +178,12 @@
     </div>
   </footer><!-- End Footer -->
 
-  <div id="preloader"></div>
+
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
-  <!-- Vendor JS Files -->
-  <script async src="{% static 'machete/assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
-  <script async src="{% static 'machete/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-  <script async src="{% static 'machete/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
-  <script async src="{% static 'machete/assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-
-  <!-- Template Main JS File -->
-  <script src="{% static 'machete/assets/js/main.js' %}"></script>
-  <script>
-    function trackAndOpen(event, link, name) {
-      event.preventDefault(); // prevent default link behavior
-    
-      console.log("button clicked");
-    
-      $.ajax({
-        url: `/track-click/${name}/`,
-        type: "POST",
-        headers: {
-          'X-CSRFToken': getCookie('csrftoken')
-        },
-        success: function() {
-          window.open(link.href, '_blank');
-        },
-        error: function() {
-          // Even if tracking fails, still open the link
-          window.open(link.href, '_blank');
-        }
-      });
-    }
-    
-    // Helper to get CSRF token from cookie
-    function getCookie(name) {
-      const value = `; ${document.cookie}`;
-      const parts = value.split(`; ${name}=`);
-      if (parts.length === 2) return parts.pop().split(';').shift();
-    }
-    
-    </script>
+  <script defer src="{% static 'machete/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  {% block page_js %}{% endblock %}
+  <script defer src="{% static 'machete/assets/js/main.js' %}"></script>
 </body>
 
 </html>

@@ -112,3 +112,13 @@
 
 
 {% endblock %}
+{% block page_css %}
+<link href="{% static 'machete/assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+{% endblock %}
+{% block page_js %}
+<script defer src="{% static 'machete/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+{% endblock %}
+
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high" href="{% static 'machete/assets/img/optimized/rentals.webp' %}">
+{% endblock %}

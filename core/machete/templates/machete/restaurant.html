@@ -27,10 +27,10 @@
                     is the ideal place to relax and enjoy great food between your sessions. 
                     Come hungry, leave happy – it's the Machete way.
                 </p>
-                <img src="{% static 'machete/assets/img/tartar.jpg' %}"  style="width:400px" alt="">
+                <img decoding="async" loading="lazy" width="1711" height="1140" src="{% static 'machete/assets/img/optimized/tartar.webp' %}"  style="width:400px" alt="">
             </div>
             <div class="col-lg-6">
-                <img src="{% static 'machete/assets/img/tuna.jpg' %}"  style="width:500px" alt="">
+                <img decoding="async" loading="lazy" width="1352" height="1140" src="{% static 'machete/assets/img/optimized/tuna.webp' %}"  style="width:500px" alt="">
             </div>
         </div>
     </div>
@@ -40,7 +40,7 @@
     <div class="container">
         <div class="row p-3">
             <div class="col-lg-6">
-                <img src="{% static 'machete/assets/img/chef.jpg' %}"  style="width:500px" alt="">
+                <img decoding="async" loading="lazy" width="885" height="1140" src="{% static 'machete/assets/img/optimized/chef.webp' %}"  style="width:500px" alt="">
             </div>
             <div class="col-lg-6">
                 
@@ -59,7 +59,7 @@
                     Join us for a taste of Sardinia, where Maximiliano's creations bring 
                     the essence of Italy to Panama's exquisite seaside.
                 </p>
-                <img src="{% static 'machete/assets/img/pizza.jpg' %}"  style="width:400px" alt="">
+                <img decoding="async" loading="lazy" width="1296" height="864" src="{% static 'machete/assets/img/optimized/pizza.webp' %}"  style="width:400px" alt="">
             </div>
         </div>
     </div>
@@ -70,4 +70,7 @@
 
 
 
+{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high" href="{% static 'machete/assets/img/optimized/restaurant.webp' %}">
 {% endblock %}

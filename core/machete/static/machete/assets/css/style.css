@@ -33,55 +33,6 @@ h6 {
 }
 
 /*--------------------------------------------------------------
-# Preloader
---------------------------------------------------------------*/
-#preloader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 9999;
-  overflow: hidden;
-  background: #fff;
-}
-
-#preloader:before {
-  content: "";
-  position: fixed;
-  top: calc(50% - 30px);
-  left: calc(50% - 30px);
-  border: 6px solid #e57e01;
-  border-top-color: #fff;
-  border-bottom-color: #fff;
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  -webkit-animation: animate-preloader 1s linear infinite;
-  animation: animate-preloader 1s linear infinite;
-}
-
-@-webkit-keyframes animate-preloader {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes animate-preloader {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/*--------------------------------------------------------------
 # Back to top button
 --------------------------------------------------------------*/
 .back-to-top {
@@ -142,6 +93,7 @@ h6 {
 }
 
 #header .logo img {
+  width: auto;
   max-height: 60px;
 }
 
@@ -437,7 +389,7 @@ h6 {
 #hero {
   width: 100%;
   height: 100vh;
-  background: url("../img/hero-bg.jpg") top center;
+  background: url("../img/optimized/hero-bg.webp") top center;
   background-size: cover;
   position: relative;
 }
@@ -745,7 +697,7 @@ section {
 # Cta
 --------------------------------------------------------------*/
 .cta {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("../img/cta-bg.jpg") fixed center center;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("../img/optimized/cta-bg.webp") fixed center center;
   background-size: cover;
   padding: 120px 0;
 }
@@ -857,7 +809,7 @@ section {
 # Counts
 --------------------------------------------------------------*/
 .counts {
-  background: url("../img/counts-bg.jpg") center center no-repeat;
+  background: url("../img/optimized/counts-bg.webp") center center no-repeat;
   background-size: cover;
   padding: 80px 0 60px 0;
   position: relative;
@@ -1484,7 +1436,7 @@ section {
 #lodging {
   width: 100%;
   height: 100vh;
-  background: url("../img/lodging-bg.jpg") top center;
+  background: url("../img/optimized/lodging-bg.webp") top center;
   background-size: cover;
   position: relative;
 }
@@ -1617,7 +1569,7 @@ section {
 #lessons {
   width: 100%;
   height: 100vh;
-  background: url("../img/lessons.jpg") top center;
+  background: url("../img/optimized/lessons.webp") top center;
   background-size: cover;
   position: relative;
 }
@@ -1749,7 +1701,7 @@ section {
 #rentals {
   width: 100%;
   height: 100vh;
-  background: url("../img/rentals.jpg") center;
+  background: url("../img/optimized/rentals.webp") center;
   background-size: cover;
   position: relative;
 }
@@ -1881,7 +1833,7 @@ section {
 #trips {
   width: 100%;
   height: 100vh;
-  background: url("../img/rentals.jpg") center;
+  background: url("../img/optimized/rentals.webp") center;
   background-size: cover;
   position: relative;
 }
@@ -2013,7 +1965,7 @@ section {
 #club {
   width: 100%;
   height: 100vh;
-  background: url("../img/club.jpg") center;
+  background: url("../img/optimized/club.webp") center;
   background-size: cover;
   position: relative;
 }
@@ -2146,7 +2098,7 @@ section {
 #facilities {
   width: 100%;
   height: 100vh;
-  background: url("../img/facilities.jpg") center;
+  background: url("../img/optimized/facilities.webp") center;
   background-size: cover;
   position: relative;
 }
@@ -2280,7 +2232,7 @@ section {
 #spot {
   width: 100%;
   height: 100vh;
-  background: url("../img/spot.jpg") center;
+  background: url("../img/optimized/spot.webp") center;
   background-size: cover;
   position: relative;
 }
@@ -2414,7 +2366,7 @@ section {
 #restaurant {
   width: 100%;
   height: 100vh;
-  background: url("../img/restaurant.jpg") center;
+  background: url("../img/optimized/restaurant.webp") center;
   background-size: cover;
   position: relative;
 }
@@ -2545,7 +2497,7 @@ section {
 # Chef
 --------------------------------------------------------------*/
 .chef {
-  background: url("../img/chef-bg.jpg") center center no-repeat;
+  background: url("../img/optimized/chef-bg.webp") center center no-repeat;
   background-size: cover;
   padding: 80px 0 60px 0;
   position: relative;
@@ -2611,7 +2563,7 @@ section {
 #contact-head {
   width: 100%;
   height: 100vh;
-  background: url("../img/contact.jpg") center;
+  background: url("../img/optimized/contact.webp") center;
   background-size: cover;
   position: relative;
 }
@@ -2673,7 +2625,7 @@ section {
 --------------------------------------------------------------*/
 
 .restaurant-index {
-  background: url("../img/chef-bg.jpg") center center no-repeat;
+  background: url("../img/optimized/chef-bg.webp") center center no-repeat;
   background-size: cover;
   padding: 80px 0 60px 0;
   position: relative;
@@ -2731,3 +2683,5 @@ section {
     background-attachment: fixed;
   }
 }
+/* Preserve intrinsic image proportions when HTML dimensions reserve layout space. */
+img { max-width: 100%; height: auto; }
