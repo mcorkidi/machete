@@ -1,0 +1,17 @@
+<p class="mt-3"><strong>{{ chart.total }}</strong> clicks in this timeframe</p>
+{% if chart.total %}
+<div class="stats-pie" style="background: conic-gradient({{ chart.gradient }});" role="img" aria-label="{{ dimension }} pie chart: {{ chart.total }} clicks. Breakdown in the following table." aria-describedby="{{ chart_id }}-breakdown"></div>
+<div class="table-responsive">
+  <table class="table table-sm" id="{{ chart_id }}-breakdown">
+    <caption>{{ dimension }} breakdown for the selected timeframe.</caption>
+    <thead><tr><th scope="col">{{ dimension }}</th><th scope="col" class="text-end">Clicks</th><th scope="col" class="text-end">Share</th></tr></thead>
+    <tbody>
+    {% for segment in chart.segments %}
+      <tr><th scope="row"><span class="stats-swatch" style="background-color: {{ segment.color }};" aria-hidden="true"></span>{{ segment.label }}</th><td class="text-end">{{ segment.count }}</td><td class="text-end">{{ segment.percent|floatformat:1 }}%</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="stats-empty">No clicks recorded in this timeframe.</div>
+{% endif %}

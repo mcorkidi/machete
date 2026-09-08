@@ -1,0 +1,83 @@
+{% extends 'machete/base.html' %}
+{% load static %}
+
+{% block page_css %}
+<link href="{% static 'machete/assets/css/stats.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block body %}
+<main class="stats-page container">
+  <div class="mb-4">
+    <h1>Click statistics &amp; contacts</h1>
+    <p>Staff dashboard · Updated {{ as_of|date:"M j, Y, H:i T" }}</p>
+    <p class="text-muted">Timeframes are rolling periods ending now. Each chart has its own filter; the contact list includes all signups.</p>
+  </div>
+
+  <div class="row g-4">
+    <section class="col-lg-6 stats-section" aria-labelledby="country-title">
+      <div class="stats-card">
+        <h2 id="country-title">Clicks per country</h2>
+        <form method="get" class="stats-filter">
+          <input type="hidden" name="source_period" value="{{ source_period }}">
+          <label for="country-period">Timeframe</label>
+          <select id="country-period" name="country_period" class="form-select">
+            {% for value, label, days in periods %}
+            <option value="{{ value }}" {% if country_period == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-dark">Apply</button>
+        </form>
+        {% include 'machete/includes/stats_chart.html' with chart=country_chart chart_id='country' dimension='Country' %}
+      </div>
+    </section>
+    <section class="col-lg-6 stats-section" aria-labelledby="source-title">
+      <div class="stats-card">
+        <h2 id="source-title">Clicks per source</h2>
+        <form method="get" class="stats-filter">
+          <input type="hidden" name="country_period" value="{{ country_period }}">
+          <label for="source-period">Timeframe</label>
+          <select id="source-period" name="source_period" class="form-select">
+            {% for value, label, days in periods %}
+            <option value="{{ value }}" {% if source_period == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-dark">Apply</button>
+        </form>
+        {% include 'machete/includes/stats_chart.html' with chart=source_chart chart_id='source' dimension='Source (from_site)' %}
+      </div>
+    </section>
+  </div>
+
+  <section class="stats-section mt-4" aria-labelledby="contacts-title">
+    <div class="stats-card">
+      <h2 id="contacts-title">Contacts <small class="text-muted">({{ contacts.paginator.count }})</small></h2>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <caption>All contacts, newest first. Up to 50 contacts per page.</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Signed up</th><th scope="col">Subscription</th></tr></thead>
+          <tbody>
+            {% for contact in contacts %}
+            <tr>
+              <td>{{ contact.pk }}</td>
+              <td>{{ contact.name|default:"Unnamed contact" }}</td>
+              <td><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></td>
+              <td>{{ contact.created_at|date:"M j, Y, H:i T" }}</td>
+              <td>{% if contact.unsubscribed %}<span class="badge bg-secondary">Unsubscribed</span>{% else %}<span class="badge bg-success">Subscribed</span>{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No contacts yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if contacts.has_other_pages %}
+      <nav aria-label="Contact pages" class="d-flex gap-3 align-items-center flex-wrap">
+        {% if contacts.has_previous %}<a href="?country_period={{ country_period }}&amp;source_period={{ source_period }}&amp;page={{ contacts.previous_page_number }}">Previous</a>{% endif %}
+        <span>Page {{ contacts.number }} of {{ contacts.paginator.num_pages }}</span>
+        {% if contacts.has_next %}<a href="?country_period={{ country_period }}&amp;source_period={{ source_period }}&amp;page={{ contacts.next_page_number }}">Next</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}
